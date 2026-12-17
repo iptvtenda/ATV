@@ -1,82 +1,308 @@
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATV V8.0.0</title>
+<title>ATV V8.0.6</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
-    font-family: sans-serif;
-    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-    color: white;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #292d32;
+    color: #ffffff;
     display: flex;
-    justify-content: center;
     align-items: center;
-    height: 100vh;
+    justify-content: center;
+    padding: 25px 18px;
 }
 
 .container {
-    width: 90%;
-    max-width: 400px;
+    width: 100%;
+    max-width: 1050px;
+}
+
+.header {
     text-align: center;
+    margin-bottom: 42px;
+}
+
+.logo {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 17px;
+    border-radius: 21px;
+    background: #3b4149;
+    border: 1px solid #505862;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+    color: #72aaff;
 }
 
 h1 {
-    margin-bottom: 25px;
-    font-size: 26px;
+    font-size: 30px;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.version {
+    margin-top: 9px;
+    color: #929ba6;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 850px;
+    margin: auto;
 }
 
 .btn {
-    display: block;
+    min-height: 112px;
     width: 100%;
-    padding: 14px;
-    margin: 10px 0;
-    border: none;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.1);
-    color: white;
-    font-size: 16px;
+    border: 1px solid #454c55;
+    border-radius: 18px;
+    background: #353a41;
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    gap: 18px;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: left;
     cursor: pointer;
-    transition: 0.3s;
-    backdrop-filter: blur(10px);
+    transition: 0.2s ease;
 }
 
-.btn:hover {
-    background: rgba(255,255,255,0.25);
-    transform: scale(1.03);
+.btn:hover,
+.btn:focus-visible {
+    outline: none;
+    background: #414852;
+    border-color: #75aaff;
+    transform: translateY(-3px);
+    box-shadow: 0 0 0 2px rgba(117,170,255,0.2);
 }
 
-.guide {
-    margin-top: 20px;
-    padding: 12px;
-    font-size: 14px;
-    color: #ddd;
-    background: rgba(0,0,0,0.2);
-    border-radius: 10px;
+.btn:active {
+    transform: scale(0.98);
 }
+
+.btn:focus-visible {
+    outline: 3px solid #75aaff;
+    outline-offset: 4px;
+}
+
+.icon {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon svg {
+    width: 31px;
+    height: 31px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.blue {
+    background: #253e5d;
+    color: #72aaff;
+}
+
+.purple {
+    background: #403456;
+    color: #c1a0ff;
+}
+
+.cyan {
+    background: #21454d;
+    color: #69d7ed;
+}
+
+.orange {
+    background: #55432e;
+    color: #ffc477;
+}
+
+.btn-text {
+    flex: 1;
+}
+
+.arrow {
+    color: #8793a1;
+    font-size: 25px;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 38px;
+    color: #818b97;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .menu {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .btn {
+        min-height: 85px;
+        padding: 14px 17px;
+        font-size: 16px;
+    }
+
+    .icon {
+        width: 52px;
+        height: 52px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .header {
+        margin-bottom: 30px;
+    }
+}
+
+/* Android TV Box and Desktop */
+@media (min-width: 1000px) {
+    .btn {
+        min-height: 135px;
+        padding: 25px;
+        font-size: 20px;
+    }
+
+    .icon {
+        width: 68px;
+        height: 68px;
+    }
+
+    .icon svg {
+        width: 37px;
+        height: 37px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
 <div class="container">
-    <h1>A TV V8.0.0</h1>
 
-    <button class="btn" onclick="openLink('https://iptvtenda.github.io/BTV/')">آی پی تی وی(اتحادیه)</button>
-    <button class="btn" onclick="openLink('https://iptvtenda.github.io/BTVM/')">آی پی تی وی موزاییک(اتحادیه)</button>
-    <button class="btn" onclick="openLink('https://iptvtenda.github.io/GTV/')">آی پی تی وی گلوبال گاردن(جهانی)</button>
-    <button class="btn" onclick="openLink('https://iptvtenda.github.io/STV/')">آی پی تی گلوبال استریم(جهانی)</button>
-    <div class="guide">
-        از منوی تنظیمات کروم گزینه زیر را بزنید تا سایت به صفحه اصلی شما اضافه شود
+    <div class="header">
+        <div class="logo">A</div>
+        <h1>A TV</h1>
+        <div class="version">VERSION 8.0.6</div>
+    </div>
+
+    <div class="menu">
+
+        <!-- IPTV ETEHAD - Player -->
+        <button class="btn"
+        onclick="openLink('https://playbtv.com/BTV.html')">
+
+            <span class="icon blue">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="14" rx="3"/>
+                    <path d="m10 8 5 3-5 3z"/>
+                    <path d="M8 21h8M12 18v3"/>
+                </svg>
+            </span>
+
+            <span class="btn-text">IPTV ETEHAD</span>
+            <span class="arrow">›</span>
+
+        </button>
+
+        <!-- IPTV MOSAIC - Four Screens -->
+        <button class="btn"
+        onclick="openLink('https://playbtv.com/BTVM.html')">
+
+            <span class="icon purple">
+                <svg viewBox="0 0 24 24">
+                    <rect x="2.5" y="2.5" width="9" height="9" rx="1.5"/>
+                    <rect x="12.5" y="2.5" width="9" height="9" rx="1.5"/>
+                    <rect x="2.5" y="12.5" width="9" height="9" rx="1.5"/>
+                    <rect x="12.5" y="12.5" width="9" height="9" rx="1.5"/>
+                </svg>
+            </span>
+
+            <span class="btn-text">IPTV MOSAIC</span>
+            <span class="arrow">›</span>
+
+        </button>
+
+        <!-- IPTV GLOBAL - Globe -->
+        <button class="btn"
+        onclick="openLink('https://playbtv.com/GTV.html')">
+
+            <span class="icon cyan">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M2 12h20"/>
+                    <path d="M12 2c3 3 4 6 4 10s-1 7-4 10"/>
+                    <path d="M12 2c-3 3-4 6-4 10s1 7 4 10"/>
+                    <path d="M4.5 6.5h15M4.5 17.5h15"/>
+                </svg>
+            </span>
+
+            <span class="btn-text">IPTV GLOBAL</span>
+            <span class="arrow">›</span>
+
+        </button>
+
+        <!-- SCAN STREAM - Magnifying Glass -->
+        <button class="btn"
+        onclick="openLink('https://playbtv.com/STV.html')">
+
+            <span class="icon orange">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="10.5" cy="10.5" r="7"/>
+                    <path d="m16 16 5 5"/>
+                    <path d="M7.5 10.5h6M10.5 7.5v6"/>
+                </svg>
+            </span>
+
+            <span class="btn-text">SCAN STREAM</span>
+            <span class="arrow">›</span>
+
+        </button>
 
     </div>
 
-    <div class="guide">
-Add to home screen
-
+    <div class="footer">
+        A TV PLAYER
     </div>
+
 </div>
 
 <script>
